@@ -99,12 +99,12 @@ function buildMenu() {
   const render = () => {
     const user = session.user, admin = user?.role === 'admin';
     mount(host,
-      h('a', {href: '#/xep-hang'}, icon('table', 17), h('span', null, 'Xếp hạng')),
-      forecastOk && h('a', {href: '#/du-bao'}, icon('trend', 17), h('span', null, 'Dự báo')),
-      h('a', {href: '#/thong-ke'}, icon('chart', 17), h('span', null, 'Thống kê')),
-      h('a', {href: '#/bang-so-lieu'}, icon('grid', 17), h('span', null, 'Bảng số liệu')),
-      h('a', {href: '#/gioi-thieu'}, icon('info', 17), h('span', null, 'Giới thiệu')),
-      admin && h('a', {href: url('admin.html')}, icon('lock', 17), h('span', null, 'Quản trị')),
+      h('a', {href: '#/xep-hang', title: 'Xếp hạng'}, icon('table', 17), h('span', null, 'Xếp hạng')),
+      forecastOk && h('a', {href: '#/du-bao', title: 'Dự báo'}, icon('trend', 17), h('span', null, 'Dự báo')),
+      h('a', {href: '#/thong-ke', title: 'Thống kê'}, icon('chart', 17), h('span', null, 'Thống kê')),
+      h('a', {href: '#/bang-so-lieu', title: 'Bảng số liệu'}, icon('grid', 17), h('span', null, 'Bảng số liệu')),
+      h('a', {href: '#/gioi-thieu', title: 'Giới thiệu'}, icon('info', 17), h('span', null, 'Giới thiệu')),
+      admin && h('a', {href: url('admin.html'), title: 'Quản trị'}, icon('lock', 17), h('span', null, 'Quản trị')),
       user ? h('a', {href: '#/tai-khoan', class: 'acct-btn acct-link', title: user.email}, h('span', {class: 'acct-av'}, (user.display_name || '?').trim().charAt(0).toUpperCase()), h('span', null, user.display_name))
         : h('a', {href: env.api ? '#/tai-khoan' : 'https://mobilegis-93u9.onrender.com/#/tai-khoan', class: 'acct-link guest', 'aria-label': 'Đăng nhập hoặc đăng ký', title: env.api ? '' : 'Mở bản đầy đủ để đăng nhập'}, icon('user', 17), h('span', null, 'Đăng nhập')));
   };

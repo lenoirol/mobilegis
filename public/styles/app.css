@@ -4,7 +4,7 @@
 :root{--gap:12px;--top-h:58px;--topb:70px;--panel-w:350px;--tl-h:76px;--glass:rgba(255,255,255,.93)}
 html,body{height:100%}
 body.is-booting{overflow:hidden}
-#app{position:fixed;inset:0;overflow:hidden}
+#app{position:fixed;inset:0;overflow:hidden;overflow:clip}
 #map{position:absolute;inset:0;background:#dfe8ee}
 .glass{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 
@@ -32,6 +32,10 @@ body.is-booting{overflow:hidden}
 .menu a:hover,.menu button.nav:hover{background:var(--bg-2);color:var(--ink)}
 .menu a svg,.menu button.nav svg{width:17px;height:17px}
 .menu .menu-more{display:none}
+/* Laptop 901–1500 px: menu chỉ còn biểu tượng (có chú thích khi rê chuột) để nút Đăng nhập không bị đẩy ra ngoài khung */
+@media (min-width:901px) and (max-width:1700px){.menu a:not(.acct-link) span{display:none}.menu a:not(.acct-link){padding:7px 8px}}
+@media (min-width:901px) and (max-width:1260px){.index-switch button small{display:none}.menu .acct-link>span:last-child{display:none}.menu .acct-btn{padding:2px}}
+@media (min-width:901px) and (max-width:1100px){.brand-name{display:none}}
 
 /* ---------- left panel: ranking + threshold ---------- */
 .panel{position:absolute;z-index:15;top:calc(var(--topb) + var(--gap));left:var(--gap);bottom:calc(var(--gap) * 2 + var(--tl-h));width:var(--panel-w);display:flex;flex-direction:column;overflow:hidden;
