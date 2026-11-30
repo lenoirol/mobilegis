@@ -35,7 +35,6 @@ export default function Account() {
           <TextInput style={input} value={pw} onChangeText={setPw} placeholder="Mật khẩu" secureTextEntry autoComplete={tab === 'login' ? 'password' : 'new-password'} placeholderTextColor={C.ink3} />
           {err ? <T s={13} w="700" color={C.err}>{err}</T> : null}
           <Btn tone="primary" label={busy ? 'Đang gửi…' : tab === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'} disabled={busy || !email || !pw} onPress={submit} />
-          <T s={12} color={C.ink3}>Máy chủ miễn phí có thể mất khoảng 1 phút để khởi động ở lần đầu.</T>
         </Card>}
       </Screen>
     </View>
