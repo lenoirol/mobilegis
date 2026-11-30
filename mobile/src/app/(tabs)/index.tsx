@@ -1,6 +1,6 @@
 /** Bản đồ: màn hình chính. Chỉ gồm những thứ hay dùng; thẻ khu vực chỉ hiện khi chạm vào một xã/phường. */
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {ActivityIndicator, Alert, Modal, Pressable, ScrollView, Share, View} from 'react-native';
+import {ActivityIndicator, Alert, Modal, Pressable, ScrollView, View} from 'react-native';
 import {useRouter} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import * as Sharing from 'expo-sharing';
@@ -10,7 +10,7 @@ import {Icon} from '@/ui/Icon';
 import {IndexSwitch} from '@/ui/IndexSwitch';
 import {Glossary} from '@/ui/Glossary';
 import {C} from '@/ui/theme';
-import {APP_SHORT, PAGES} from '@/lib/config';
+import {APP_SHORT} from '@/lib/config';
 import {INDEX, INDICES, YEARS, confidence, dmy, fmt, indexTitle, colorOf, tvdiClass, type IndexKey} from '@/lib/format';
 import {eligible} from '@/lib/policy';
 import {getRows, names, tileMeta, useDataVersion} from '@/lib/data';
@@ -138,7 +138,6 @@ export default function MapScreen() {
             <Seg options={[{value: 'osm', label: 'Bản đồ'}, {value: 'sat', label: 'Vệ tinh'}, {value: 'plain', label: 'Nhẹ (không tải)'}]} value={basemap} onChange={v => setState({basemap: v as any})} />
             <Btn icon="extent" label="Xem toàn vùng" onPress={() => { setTools(false); map.current?.fitAll(); }} />
             <Btn icon="download" label="Lưu ảnh bản đồ (PNG)" onPress={snapshot} />
-            <Btn icon="share" label="Chia sẻ liên kết bản web" onPress={() => { setTools(false); Share.share({message: `${PAGES}/#/?chi-so=${index}&nam=${year}${selected ? '&khu-vuc=' + selected : ''}`}); }} />
             <Btn icon="info" label="LST, NDVI, TVDI nghĩa là gì?" onPress={() => { setTools(false); setGloss(true); }} />
           </Pressable>
         </Pressable>

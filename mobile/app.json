@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bản đồ đo nhiệt độ, chỉ số thực vật và chỉ số khô hạn TP.HCM",
     "slug": "mobilegis-hcm",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -16,7 +16,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "vn.edu.mobilegis.hcm",
-      "versionCode": 4,
+      "versionCode": 5,
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
