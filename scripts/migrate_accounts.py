@@ -2,7 +2,7 @@
 
 Run once per database. Safe to repeat. Research tables are not modified.
     MOBILEGIS_ADMIN_PASSWORD=... python scripts/migrate_accounts.py --user <owner>
-Back the database up first (pg_dump -Fc) — see DATABASE_POSTGRESQL.md.
+Back the database up first (pg_dump -Fc) — see the installation guide.
 """
 import argparse, getpass, os, sys
 from pathlib import Path

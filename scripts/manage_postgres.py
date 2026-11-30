@@ -62,7 +62,7 @@ def setup(runtime=None,existing=False):
         owner=os.environ['MOBILEGIS_OWNER_DATABASE_URL']
     else:
         runtime=Path(runtime or ROOT.parent/'.pg-runtime').resolve();bin=runtime/'pgsql/bin'
-        if not (bin/'pg_ctl.exe').is_file():raise RuntimeError('Chưa có PostgreSQL. Cài PostgreSQL + PostGIS hoặc đặt binaries trong .pg-runtime/pgsql. Xem DATABASE_POSTGRESQL.md.')
+        if not (bin/'pg_ctl.exe').is_file():raise RuntimeError('Chưa có PostgreSQL. Cài PostgreSQL + PostGIS hoặc đặt binaries trong .pg-runtime/pgsql. Xem tài liệu hướng dẫn cài đặt.')
         cluster=runtime/'cluster';password=secrets.token_urlsafe(32)
         if cluster.exists():raise RuntimeError('Cluster tồn tại nhưng không có cấu hình owner. Không tự ghi đè; khôi phục cấu hình hoặc dùng thư mục mới.')
         pw=runtime/'owner-password.txt';pw.write_text(password,encoding='utf8')
@@ -118,4 +118,4 @@ if __name__=='__main__':
             st=json.loads(STATE.read_text());run([Path(st['bin'])/'pg_ctl.exe','-D',st['cluster'],'-m','fast','-w','-t','45','stop']);print('Dedicated local cluster stopped; data preserved.')
     except Exception as e:
         # Never echo a DSN/password; psycopg errors may contain connection parameters.
-        print('PostgreSQL setup/start failed. '+(str(e) if isinstance(e,RuntimeError) else type(e).__name__)+'. See DATABASE_POSTGRESQL.md.',file=sys.stderr);sys.exit(1)
+        print('PostgreSQL setup/start failed. '+(str(e) if isinstance(e,RuntimeError) else type(e).__name__)+'. See the installation guide.',file=sys.stderr);sys.exit(1)

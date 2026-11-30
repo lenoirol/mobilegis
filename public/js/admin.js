@@ -27,7 +27,7 @@ function overview(info, resets) {
   mount($('#cards'), stat(users.length, 'Tài khoản'), stat(users.filter(u => u.role === 'admin').length, 'Quản trị viên'), stat(users.filter(u => u.is_active).length, 'Đang hoạt động'), stat(resets.filter(r => r.status === 'pending').length, 'Yêu cầu chờ xử lý'));
   const rows = [['Phiên bản', info.version], ['PostgreSQL / PostGIS', `${info.database.postgres_version} / ${info.database.postgis}`], ['Phiên bản schema', String(info.database.schema_version)],
     ['Nguồn dữ liệu', info.database.datasets.map(d => `${d.dataset_id}: ${d.rows.toLocaleString('vi-VN')} dòng`).join(' · ')], ['Bảng chỉ số hiện trạng', info.database.metric_tables.map(m => `${m.table}: ${m.rows.toLocaleString('vi-VN')}`).join(' · ')]];
-  mount($('#docLinks'), ...[['/docs', 'Tài liệu REST API'], ['/api/documents/schema.sql', 'SQL tạo bảng và migration'], ['/api/documents/database_design.md', 'Thiết kế CSDL'], ['/api/documents/quickstart.md', 'Cách chạy PostgreSQL'], ['/api/documents/pg3_guide.md', 'Hướng dẫn PG3'], ['/api/documents/gee_script.js', 'Script xuất GEE'], ['/api/documents/gee_next_years.md', 'Quy trình xuất GEE']]
+  mount($('#docLinks'), ...[['/docs', 'Tài liệu REST API'], ['/api/documents/schema.sql', 'SQL tạo bảng và migration'], ['/api/documents/gee_script.js', 'Script xuất GEE']]
     .map(([href, label]) => h('a', {class: 'btn sm', href: url(href), target: '_blank', rel: 'noopener'}, label)));
   mount($('#systemRows'), ...rows.map(([k, v]) => h('tr', null, h('th', {scope: 'row', class: 'name'}, k), h('td', {class: 'mono small'}, v))));
 }

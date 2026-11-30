@@ -88,8 +88,8 @@ class VisualProducts(unittest.TestCase):
                 self.assertEqual(r.status,200);self.assertTrue(r.read().startswith(b'II'))
     def test_documents_and_gee_boundary_zip(self):
         import zipfile
-        with urllib.request.urlopen(self.base+'/api/documents/quickstart.md') as r:
-            self.assertIn('2026.10',r.read().decode('utf8'))
+        with urllib.request.urlopen(self.base+'/api/documents/schema.sql') as r:
+            self.assertIn('CREATE',r.read().decode('utf8'))
         with urllib.request.urlopen(self.base+'/api/documents/hcm167_GEE.zip') as r:
             with zipfile.ZipFile(io.BytesIO(r.read())) as archive:
                 self.assertIsNone(archive.testzip())

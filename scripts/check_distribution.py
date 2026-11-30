@@ -9,7 +9,7 @@ import psycopg
 
 def check(archive_path):
     destination=Path(tempfile.mkdtemp(prefix='MobileGIS_pg2_package_')).resolve()
-    fixed=['server.py','database.py','public/index.html','DATABASE_POSTGRESQL.md','database/DESIGN.md','database/schema.sql',
+    fixed=['server.py','database.py','public/index.html','database/schema.sql',
            'data/query_grid/lst_2025.bin','data/query_grid/gee_lst_2025.bin','data/query_grid/gee_recovery_lst_2025.bin',
            'data/query_grid/gee_lst_2020.bin','data/query_grid/gee_change_lst.bin','data/query_grid/gee_recovery_change_lst.bin',
            'data/gee_boundary/hcm167_GEE.zip']
@@ -45,7 +45,6 @@ def check(archive_path):
             assert len(json.loads(get('/data/'+rel)))==1002
         point=json.loads(get('/api/sample?lat=10.90&lon=106.76&year=2025&index=lst&source=gee_recovery'))
         assert point['value'] is not None
-        assert '2026.10.PG2' in get('/api/documents/quickstart.md').decode('utf8')
         assert info['database']['schema_version']==2
         assert all(m['rows']==3006 for m in info['database']['metric_tables'])
         assert get('/api/documents/hcm167_GEE.zip').startswith(b'PK')

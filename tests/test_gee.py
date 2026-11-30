@@ -101,7 +101,7 @@ class GEEIntegration(unittest.TestCase):
                 result=self.get(f'/api/sample?lat={lat}&lon={lon}&year={year}&index={k}&source=gee')
                 self.assertAlmostEqual(result['value'],float(a[y,x]),places=5);self.assertEqual(result['source'],'gee')
     def test_downloads_and_whitelist(self):
-        for path in ('/api/gee/rasters/indices_2025_120m.tif','/api/gee/originals/MobileGIS_scenes_2025.csv','/api/documents/gee_next_years.md'):
+        for path in ('/api/gee/rasters/indices_2025_120m.tif','/api/gee/originals/MobileGIS_scenes_2025.csv'):
             with urllib.request.urlopen(self.base+path) as r:self.assertEqual(r.status,200);self.assertGreater(len(r.read()),50)
         with self.assertRaises(urllib.error.HTTPError):urllib.request.urlopen(self.base+'/api/gee/originals/server.py')
     def test_future_script_configuration(self):

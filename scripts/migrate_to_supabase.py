@@ -27,7 +27,7 @@ LOG_TABLES = {'audit_log', 'auth_events'}
 
 def load_config():
     if not CONFIG.is_file():
-        sys.exit(f'Chưa có {CONFIG.relative_to(ROOT)}. Sao chép config/supabase.example.json và điền chuỗi kết nối (xem SUPABASE_HUONG_DAN.md).')
+        sys.exit(f'Chưa có {CONFIG.relative_to(ROOT)}. Sao chép config/supabase.example.json và điền chuỗi kết nối (xem tài liệu hướng dẫn cài đặt).')
     cfg = json.loads(CONFIG.read_text(encoding='utf8'))
     for key in ('owner_dsn', 'dsn'):
         if not cfg.get(key) or 'ĐIỀN' in cfg[key] or '[' in cfg[key]:

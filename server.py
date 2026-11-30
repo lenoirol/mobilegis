@@ -25,11 +25,9 @@ TILE_KEYS={f'{p}{k}_{y}' for p in ('','gee_') for k in ('lst','ndvi','tvdi') for
 TILE_KEYS|={'worldcover_2021','gee_worldcover_2021','rgb_2020','rgb_2025'}
 TILE_KEYS|={f'{p}change_{k}_2020_2025' for p in ('','gee_','gee_recovery_') for k in ('lst','ndvi','tvdi')}
 TILE_KEYS|={f'gee_recovery_{k}_2025' for k in ('lst','ndvi','tvdi')}
-DOCUMENTS={'quickstart.md':('DATABASE_POSTGRESQL.md','text/markdown'),'gee_guide.md':('GEE_README.md','text/markdown'),
- 'gee_script.js':('scripts/gee_mobilegis.js','text/javascript'),'gee_next_years.md':('GEE_2020_2024.md','text/markdown'),
+DOCUMENTS={'gee_script.js':('scripts/gee_mobilegis.js','text/javascript'),
  'hcm167_GEE.zip':('data/gee_boundary/hcm167_GEE.zip','application/zip'),
- 'database_design.md':('database/DESIGN.md','text/markdown'),'schema.sql':('database/schema.sql','text/plain'),
- 'pg3_guide.md':('NANG_CAP_PG3_20261011.md','text/markdown')}
+ 'schema.sql':('database/schema.sql','text/plain')}
 DB_DOCUMENTS={'landsat_manifest.json','boundary_source.json','user_csv_source.json','visual_products.json','gee/products.json','gee_recovery/products.json'}
 
 @asynccontextmanager
@@ -194,7 +192,7 @@ if __name__=='__main__':
     parser.add_argument('--auto-port',action='store_true');args=parser.parse_args()
     try:db.health()
     except Exception:
-        print('Không thể khởi động: PostgreSQL/PostGIS chưa sẵn sàng. Xem DATABASE_POSTGRESQL.md. Không dùng lại SQLite.',flush=True);sys.exit(1)
+        print('Không thể khởi động: PostgreSQL/PostGIS chưa sẵn sàng. Xem tài liệu hướng dẫn cài đặt. Không dùng lại SQLite.',flush=True);sys.exit(1)
     bound=None
     for port in range(args.port,args.port+(20 if args.auto_port else 1)):
         candidate=socket.socket()

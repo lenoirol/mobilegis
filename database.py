@@ -22,7 +22,7 @@ def _load():
     custom = os.environ.get('MOBILEGIS_DB_CONFIG')
     path = (ROOT / custom if custom and not Path(custom).is_absolute() else Path(custom)) if custom else ROOT / 'config/database.local.json'
     if not path.is_file():
-        raise RuntimeError('Chưa cấu hình PostgreSQL. Xem DATABASE_POSTGRESQL.md hoặc chạy SETUP_POSTGRESQL.cmd.')
+        raise RuntimeError('Chưa cấu hình PostgreSQL. Xem tài liệu hướng dẫn cài đặt hoặc chạy SETUP_POSTGRESQL.cmd.')
     cfg = json.loads(path.read_text(encoding='utf8'))
     if 'dsn' in cfg:
         return with_ssl(cfg['dsn']), {'pool': cfg.get('pool', True), 'pool_size': int(cfg.get('pool_size', 6))}

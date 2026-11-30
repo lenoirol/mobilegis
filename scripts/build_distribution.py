@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def build(output):
     if output.exists():raise FileExistsError('Archive exists; choose a new name. No overwrite.')
-    files=[p for p in ROOT.iterdir() if p.is_file() and (p.suffix in ('.py','.cmd','.md','.txt') or p.name=='.gitignore')]
+    files=[p for p in ROOT.iterdir() if p.is_file() and (p.suffix in ('.py','.cmd','.txt') or p.name=='.gitignore')]
     for folder in ('database','scripts','tests','public','data/rasters','data/context','data/query_grid','data/gee','data/gee_recovery','data/gee_boundary','verification'):
         files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file())
     files.append(ROOT/'data/sources/boundaries/LICENSE.txt')
@@ -22,7 +22,7 @@ def build(output):
     h=hashlib.sha256()
     with output.open('rb') as f:
         while block:=f.read(1024*1024):h.update(block)
-    return {'path':str(output),'files':len(files),'size_mb':round(output.stat().st_size/1024**2,2),'sha256':h.hexdigest(),'database':'External PostgreSQL/PostGIS required; see DATABASE_POSTGRESQL.md','credentials_included':False}
+    return {'path':str(output),'files':len(files),'size_mb':round(output.stat().st_size/1024**2,2),'sha256':h.hexdigest(),'database':'External PostgreSQL/PostGIS required; see the installation guide','credentials_included':False}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT.parent/'MobileGIS_POSTGRESQL_PG2.zip');args=parser.parse_args()
